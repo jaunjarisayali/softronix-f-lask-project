@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Product Details</h1><hr>
+    <table>
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Product Cost</th>
+                <th>action</th>
+            </tr>
+        </thead> 
+        {% for pd in p %}
+        <tbody>
+        
+            <tr>
+                <td>{{pd[0]}}</td>
+                <td>{{pd[1]}}</td>
+                <td>{{pd[2]}}</td>
+                <td>
+                    <a href="/delet/{{pd[0]}}">delet</a>
+                    <a href="/edit{{[o]}}">edit</a>
+                </td>
+            </tr>
+        </tbody>
+        {% endfor %}
+    </table>
+</body>
+</html>

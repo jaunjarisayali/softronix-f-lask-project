@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Students</title>
+</head>
+<body>
+
+    <h2 align="center">Student List</h2>
+    <hr>
+
+    <table border="1" align="center" cellpadding="10">
+        <thead>
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>course</th>
+            <th>duration</th>
+            <th>action</th>
+            
+        </tr>
+        </thead>
+         
+                
+                <tbody>
+                 {% for s in s %}
+                <tr>
+                    <td>{{ s[0] }}</td>
+                    <td>{{ s[1] }}</td>
+                    <td>{{ s[2] }}</td>
+                    <td>{{ s[3] }}</td>
+                    <td>
+                    <a href="/delet/{{s[0]}}">delet</a>
+                    <a href="/edit/{{[o]}}">edit</a>
+                </td>
+                </tr>
+                 {% endfor %}
+                </tbody>
+               
+            
+        
+    </table>
+
+    <br>
+    <div align="center">
+        <a href="/">⬅ Back to Student Portal</a> 
+         
+    </div>
+
+</body>
+</html>
