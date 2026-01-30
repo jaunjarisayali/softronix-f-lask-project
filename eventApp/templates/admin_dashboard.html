@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<a href="/add_event">Add Event</a> |
+<a href="/logout">Logout</a>
+
+<table>
+<tr>
+<th>Name</th><th>Date</th><th>Venue</th><th>Participants</th>
+</tr>
+
+{% for e in events %}
+<tr>
+<td>{{e[1]}}</td>
+<td>{{e[2]}}</td>
+<td>{{e[3]}}</td>
+<td><a href="/participants/{{e[0]}}">View</a></td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

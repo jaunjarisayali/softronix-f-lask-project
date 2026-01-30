@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial; background:#f1f3f5; }
+        table {
+            width:90%; margin:30px auto;
+            border-collapse:collapse;
+        }
+        th, td {
+            padding:10px; border:1px solid #ccc;
+        }
+        th { background:#212529; color:white; }
+        .top {
+            width:90%; margin:auto;
+            display:flex; justify-content:space-between;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top">
+    <h2>Admin Dashboard</h2>
+    <a href="{{ url_for('add_room') }}">Add Room</a>
+</div>
+
+<table>
+<tr>
+    <th>Booking ID</th>
+    <th>User ID</th>
+    <th>Room ID</th>
+    <th>Check In</th>
+    <th>Check Out</th>
+    <th>Status</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+    <td>{{ b[0] }}</td>
+    <td>{{ b[1] }}</td>
+    <td>{{ b[2] }}</td>
+    <td>{{ b[3] }}</td>
+    <td>{{ b[4] }}</td>
+    <td>{{ b[5] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a style="margin-left:5%;" href="{{ url_for('admin_login') }}">← Logout</a>
+
+</body>
+</html>

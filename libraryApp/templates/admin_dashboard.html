@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <style>
+        /* Page background */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(to right, #6e8d3d, #406588);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Dashboard box */
+        .dashboard {
+            background: white;
+            width: 400px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        /* Heading */
+        h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        /* Links as buttons */
+        a {
+            display: block;
+            text-decoration: none;
+            background: #1d2671;
+            color: white;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        a:hover {
+            background: #c33764;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="dashboard">
+    <h2>Admin Dashboard</h2>
+
+    <a href="/addbook">Add Book</a>
+    <a href="/viewbooks">View Books</a>
+    <a href="/issuebook">Issue Book</a>
+</div>
+
+</body>
+</html>

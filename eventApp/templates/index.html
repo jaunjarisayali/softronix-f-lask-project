@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Available Events</h2>
+
+<table>
+<tr>
+<th>Name</th><th>Date</th><th>Venue</th><th>Action</th>
+</tr>
+
+{% for e in events %}
+<tr>
+<td>{{e[1]}}</td>
+<td>{{e[2]}}</td>
+<td>{{e[3]}}</td>
+<td><a href="/register/{{e[0]}}">Register</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/admin">Admin Login</a>
+{% endblock %}

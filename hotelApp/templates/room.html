@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Rooms</title>
+    <style>
+        body { font-family: Arial; background:#f8f9fa; }
+        table {
+            width: 80%; margin: 40px auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px; border:1px solid #ccc; text-align:center;
+        }
+        th { background:#343a40; color:white; }
+        button {
+            padding:6px 12px;
+            background:#007bff; color:white; border:none;
+        }
+        .top {
+            width:80%; margin:auto;
+            display:flex; justify-content:space-between;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top">
+    <h2>Available Rooms</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<table>
+<tr>
+    <th>Room Type</th>
+    <th>Price</th>
+    <th>Action</th>
+</tr>
+
+{% for room in rooms %}
+<tr>
+    <td>{{ room[1] }}</td>
+    <td>{{ room[2] }}</td>
+    <td>
+        <form action="{{ url_for('book', room_id=room[0]) }}" method="post">
+            <input type="date" name="check_in" required>
+            <input type="date" name="check_out" required><br><br>
+            <button type="submit">Book</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<a style="margin-left:10%;" href="{{ url_for('login') }}">← Back</a>
+
+</body>
+</html>
